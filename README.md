@@ -271,3 +271,8 @@ This repository includes an MIT license. That license applies to this repository
 ---
 
 **JARVIS-WEB — a modular AI cockpit built to bring more of the assistant experience into one place, while keeping clear boundaries between the browser, the cloud, and the local machine.**
+
+
+## Gmail Intelligence
+
+The optional Gmail Intelligence module adds a read-only Google OAuth connection and a compact animated panel that ranks and summarizes up to 10 important messages from the current month. It is loaded independently from the main HUD. Gmail access requires explicit Google consent and private OAuth configuration on Render; email snippets are sent to the selected AI provider for summarization. Tokens are temporary in-memory sessions and are not persisted. Setup and privacy details: [docs/GMAIL_SETUP.md](docs/GMAIL_SETUP.md).
