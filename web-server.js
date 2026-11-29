@@ -1,6 +1,7 @@
 import express from "express";
 import { GoogleGenAI } from "@google/genai";
 import { randomUUID } from "node:crypto";
+import { registerGmailRoutes } from "./gmail-server.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -24,7 +25,7 @@ app.use((req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   next();
 });
-app.use(express.json({ limit: "16kb", strict: true }));
+app.use(express.json({ limit: "48kb", strict: true }));
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
@@ -33,7 +34,7 @@ app.use((req, res, next) => {
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   }
   if (req.method === "OPTIONS") return res.sendStatus(allowed ? 204 : 403);
   if (!allowed) return res.status(403).json({ ok: false, error: "Origin not allowed." });
@@ -187,6 +188,8 @@ app.post("/api/voice", (_req, res) => {
   res.json({ ok: true, reply: "Voice recognition runs in your browser when supported." });
 
 });
+
+registerGmailRoutes(app);
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`JARVIS web AI backend listening on port ${PORT} using ${JARVIS_MODEL}`);
