@@ -68,10 +68,23 @@
     const node = panel.querySelector("#jarvis-gmail-content").firstChild;
     node.style.color = "#ffc5c5";
   }
-  function connectGmail() {
+  async function connectGmail() {
     if (!API_BASE) return showError("JARVIS backend URL is not configured. Open Settings first.");
-    setStatus("Opening Google's secure permission screen…");
-    location.href = API_BASE + "/api/gmail/auth";
+    setStatus("Checking Gmail connection setup…");
+    try {
+      const response = await previousFetch(API_BASE + "/api/gmail/status", { signal: AbortSignal.timeout(12000) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.configured) {
+        showError("Gmail OAuth is not configured on the JARVIS backend yet. The maintainer must add the Google OAuth client ID, client secret, and callback URL to Render.");
+        setStatus("Google OAuth setup is required on Render.", true);
+        return;
+      }
+      setStatus("Opening Google's secure permission screen…");
+      location.href = API_BASE + "/api/gmail/auth";
+    } catch (_) {
+      showError("Could not reach the JARVIS backend. Check the backend URL and try again.");
+      setStatus("JARVIS backend unavailable.", true);
+    }
   }
   function currentMonth() {
     const now = new Date();
