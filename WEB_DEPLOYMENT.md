@@ -37,3 +37,15 @@ The hosted backend has a basic origin check and process-local request limit, not
 The Gemini key previously shared in chat should be treated as exposed. Revoke it in Google AI Studio / Google Cloud and create a replacement. Add the replacement only to Render's private environment settings—never to HTML, a URL, or a public GitHub commit.
 
 For additional review notes, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md).
+
+
+## 3. Configure Gmail Intelligence
+
+The optional Gmail module uses a separate Google OAuth authorization-code flow. Enable the Gmail API in Google Cloud, create a Web application OAuth client, add the Render callback URI as an authorized redirect URI, and configure these private Render variables:
+
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `GOOGLE_REDIRECT_URI` (for the default service: `https://jarvis-web-ai-eov6.onrender.com/api/gmail/callback`)
+- `GMAIL_FRONTEND_URL` (`https://anuveytq-sys.github.io/JARVIS-WEB/`)
+
+The requested permission is read-only: `https://www.googleapis.com/auth/gmail.readonly`. Google may require verification before the app can be used by accounts outside the configured test-user list. See [docs/GMAIL_SETUP.md](docs/GMAIL_SETUP.md) for the complete steps, data-flow explanation, and session limitations. Gmail tokens are temporary in-memory backend sessions; restarting Render or token expiry requires reconnecting.
