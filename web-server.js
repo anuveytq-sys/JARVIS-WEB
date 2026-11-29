@@ -25,7 +25,8 @@ app.use((req, res, next) => {
   res.setHeader("Cache-Control", "no-store");
   next();
 });
-app.use(express.json({ limit: "48kb", strict: true }));
+app.use("/api/gmail/summarize", express.json({ limit: "48kb", strict: true }));
+app.use(express.json({ limit: "16kb", strict: true }));
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
