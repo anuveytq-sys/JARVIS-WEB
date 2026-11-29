@@ -1,0 +1,42 @@
+name: Gmail Intelligence CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "gmail-server.js"
+      - "gmail-utils.js"
+      - "gmail-utils.test.js"
+      - "web-server.js"
+      - "docs/jarvis-gmail-intelligence.js"
+      - ".github/workflows/gmail-intelligence-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "gmail-server.js"
+      - "gmail-utils.js"
+      - "gmail-utils.test.js"
+      - "web-server.js"
+      - "docs/jarvis-gmail-intelligence.js"
+
+permissions:
+  contents: read
+
+jobs:
+  gmail-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Gmail module syntax
+        run: |
+          node --check gmail-server.js
+          node --check gmail-utils.js
+          node --check docs/jarvis-gmail-intelligence.js
+          node --check web-server.js
+      - name: Run tests
+        run: npm test
